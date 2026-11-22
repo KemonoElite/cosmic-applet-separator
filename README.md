@@ -61,3 +61,17 @@ up to six separators.
 Settings -> Desktop -> Dock (or Panel) -> Configure dock applets -> add
 "Separator", then drag it to where the divider should sit. Repeat with
 "Separator 2", "Separator 3", ... for more dividers.
+
+### Drag to resize the dock
+
+Click and drag any separator toward the middle of the screen to make the dock
+bigger, or toward the screen edge to make it smaller. The cursor changes to a
+resize cursor over the separator. The size snaps between the S / M / L / XL
+presets (about 20 px of drag per step) and is applied when you let go: it just
+rewrites `size` in `~/.config/cosmic/com.system76.CosmicPanel.<Dock|Panel>/v1/`,
+the same setting the Settings app changes. COSMIC restarts the dock and its
+applets whenever that setting changes, so you'll see it relaunch after release.
+
+Tuning lives at the top of `cosmic-applet-separator/src/window.rs`:
+`RESIZE_PRESETS` (which sizes), `PX_PER_STEP` (drag distance per step) and
+`DARK_DOCK_ALPHA` (line brightness on a dark dock).
