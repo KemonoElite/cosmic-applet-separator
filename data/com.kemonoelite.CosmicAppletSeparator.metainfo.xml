@@ -9,6 +9,7 @@
   <description>
     <p>Draws a thin divider between groups of items in the COSMIC dock or panel.</p>
   </description>
+  <icon type="stock">com.kemonoelite.CosmicAppletSeparator</icon>
   <launchable type="desktop-id">com.kemonoelite.CosmicAppletSeparator.desktop</launchable>
   <launchable type="desktop-id">com.kemonoelite.CosmicAppletSeparator2.desktop</launchable>
   <launchable type="desktop-id">com.kemonoelite.CosmicAppletSeparator3.desktop</launchable>
