@@ -29,7 +29,6 @@
           nativeBuildInputs = with pkgs; [
             libcosmicAppHook
             just
-            util-linuxMinimal
             cargo
             rustc
             clippy

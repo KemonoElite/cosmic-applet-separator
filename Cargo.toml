@@ -1,15 +1,13 @@
-[workspace]
-default-members = ["cosmic-applet-separator"]
-members = ["cosmic-applet-separator"]
+[package]
+name = "cosmic-applet-separator"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
 
-resolver = "3"
+[build-dependencies]
+xdgen = "0.1"
 
-[workspace.dependencies]
-i18n-embed = { version = "0.16.0", features = [
-    "fluent-system",
-    "desktop-requester",
-] }
-i18n-embed-fl = "0.10"
+[dependencies]
 libcosmic = { git = "https://github.com/pop-os/libcosmic", default-features = false, features = [
     "applet",
     "applet-token",
@@ -19,17 +17,17 @@ libcosmic = { git = "https://github.com/pop-os/libcosmic", default-features = fa
     "wayland",
     "winit",
 ] }
-rust-embed = "8.11.0"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3.22", features = ["env-filter"] }
-tracing-log = "0.2.0"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
 
 [profile.release]
-opt-level = 3
 panic = "abort"
 lto = "thin"
 
-[workspace.metadata.cargo-machete]
+[package.metadata.cargo-machete]
 ignored = ["libcosmic"]
 
 [patch."https://github.com/smithay/client-toolkit.git"]

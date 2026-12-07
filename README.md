@@ -3,7 +3,7 @@
 A divider applet for the [COSMIC](https://github.com/pop-os/cosmic-epoch) dock and panel.
 
 <p align="center">
-    <img src="cosmic-applet-separator/data/icons/scalable/apps/com.kemonoelite.CosmicAppletSeparator.svg" alt="Separator icon" width="96">
+    <img src="data/icons/scalable/apps/com.kemonoelite.CosmicAppletSeparator.svg" alt="Separator icon" width="96">
 </p>
 
 <!-- Add a screenshot of the dock with separators here, for example:
@@ -102,7 +102,7 @@ Requires Rust (the version is pinned in `rust-toolchain.toml`), [just](https://g
 
 ## Configuration
 
-Separator has no settings page. Its look and drag behaviour come from constants at the top of `cosmic-applet-separator/src/window.rs`:
+Separator has no settings page. Its look and drag behaviour come from constants at the top of `src/window.rs`:
 
 | Constant | Default | What it controls |
 |---|---|---|
@@ -135,8 +135,7 @@ Separator itself shows no text, but its names and description appear in COSMIC S
 
 1. Copy `i18n/en/desktop_entries.ftl` into a new locale directory, for example `i18n/de/desktop_entries.ftl`.
 2. Translate the text to the right of each `=`. Leave the keys unchanged.
-3. Do the same for `cosmic-applet-separator/i18n/en/cosmic_applet_separator.ftl`.
-4. Open a pull request.
+3. Open a pull request.
 
 ## Development
 
@@ -149,7 +148,7 @@ cargo clippy -- -W clippy::pedantic
 
 Flakes only see files that git tracks. Run `git add` on any new or changed file before `nix build`.
 
-The project is laid out like [pop-os/cosmic-applets](https://github.com/pop-os/cosmic-applets): a Cargo workspace with the applet in `cosmic-applet-separator/`, desktop entries generated from Fluent strings in `build.rs`, and a `justfile` install target. `Cargo.lock` started as upstream's, to keep libcosmic pinned to the same revision. Run `cargo update --workspace` once to trim it to this project, then commit the result.
+The project is a single crate: the applet's code is in `src/`, the desktop entries are generated from the templates in `data/` and the Fluent strings in `i18n/` by `build.rs`, and the `justfile` has the install target. `Cargo.lock` pins libcosmic to the same revision as pop-os/cosmic-applets.
 
 ## Packaging
 

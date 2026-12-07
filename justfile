@@ -29,8 +29,8 @@ build-release *args: (build-debug '--release' args)
 # Compile with a vendored tarball
 build-vendored *args: vendor-extract (build-release '--frozen --offline' args)
 
-_install_icons name:
-    find {{ name }}/'data'/'icons' -type f -exec echo {} \; | rev | cut -d'/' -f-3 | rev | xargs -d '\n' -I {} install -Dm0644 {{ name }}/'data'/'icons'/{} {{ iconsdir }}/{}
+_install_icons:
+    find data/icons -type f -printf '%P\n' | xargs -d '\n' -I {} install -Dm0644 data/icons/{} {{ iconsdir }}/{}
 
 _install_desktops:
     for id in {{ applet-ids }}; do install -Dm0644 target/xdgen/$id.desktop {{ sharedir }}/applications/$id.desktop; done
@@ -42,7 +42,7 @@ _install_metainfo:
     install -Dm0644 {{ metainfo-src }} {{ metainfo-dst }}
 
 # Installs files into the system
-install: (_install_bin 'cosmic-applet-separator') (_install_icons 'cosmic-applet-separator') _install_desktops _install_metainfo
+install: (_install_bin 'cosmic-applet-separator') _install_icons _install_desktops _install_metainfo
 
 # Vendor Cargo dependencies locally
 vendor:

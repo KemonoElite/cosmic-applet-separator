@@ -1,0 +1,41 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="panel" x1="32" y1="12" x2="32" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#48B8C4"/>
+      <stop offset="1" stop-color="#2497A4"/>
+    </linearGradient>
+    <linearGradient id="orange" x1="18.5" y1="20" x2="18.5" y2="43" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F2AA12"/>
+      <stop offset="1" stop-color="#D88E00"/>
+    </linearGradient>
+    <linearGradient id="yellow" x1="45.5" y1="20" x2="45.5" y2="43" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F6E06A"/>
+      <stop offset="1" stop-color="#E3CB4C"/>
+    </linearGradient>
+    <linearGradient id="divider" x1="32" y1="16" x2="32" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E4F4F6"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(32 32) scale(0.92) translate(-32 -32)">
+  <!-- soft drop shadow -->
+  <rect x="4" y="13.5" width="56" height="40" rx="6" fill="#000000" fill-opacity="0.18"/>
+  <!-- panel -->
+  <rect x="4" y="12" width="56" height="40" rx="6" fill="url(#panel)"/>
+  <!-- top highlight -->
+  <path d="M10 12.5H54A5.5 5.5 0 0 1 59.5 18V18.5A5.5 5.5 0 0 0 54 13H10A5.5 5.5 0 0 0 4.5 18.5V18A5.5 5.5 0 0 1 10 12.5Z" fill="#FFFFFF" fill-opacity="0.35"/>
+
+  <!-- left item group -->
+  <rect x="10" y="21" width="17" height="22" rx="3.5" fill="#000000" fill-opacity="0.15"/>
+  <rect x="10" y="20" width="17" height="22" rx="3.5" fill="url(#orange)"/>
+
+  <!-- separator -->
+  <rect x="30.5" y="17" width="3" height="31" rx="1.5" fill="#000000" fill-opacity="0.15"/>
+  <rect x="30.5" y="16" width="3" height="31" rx="1.5" fill="url(#divider)"/>
+
+  <!-- right item group -->
+  <rect x="37" y="21" width="17" height="22" rx="3.5" fill="#000000" fill-opacity="0.15"/>
+  <rect x="37" y="20" width="17" height="22" rx="3.5" fill="url(#yellow)"/>
+  </g>
+</svg>
